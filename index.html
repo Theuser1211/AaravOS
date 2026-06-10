@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AaravOS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ====== DESKTOP BACKGROUND ====== -->
+  <div id="desktop">
+    <div class="desktop-overlay"></div>
+  </div>
+
+  <!-- ====== TOP BAR ====== -->
+  <header id="topbar">
+    <div class="topbar-left">
+      <span class="topbar-logo">✦ AaravOS</span>
+    </div>
+    <div class="topbar-center">
+      <span id="live-clock"></span>
+    </div>
+    <div class="topbar-right">
+      <span class="topbar-battery">🔋 87%</span>
+      <span class="topbar-wifi">📶</span>
+    </div>
+  </header>
+
+  <!-- ====== DESKTOP ICONS ====== -->
+  <aside id="desktop-icons">
+    <div class="desktop-icon" data-window="welcome" onclick="openWindow('welcome')">
+      <div class="icon-img">👤</div>
+      <span class="icon-label">About Me</span>
+    </div>
+    <div class="desktop-icon" data-window="projects" onclick="openWindow('projects')">
+      <div class="icon-img">📁</div>
+      <span class="icon-label">Projects</span>
+    </div>
+    <div class="desktop-icon" data-window="pomodoro" onclick="openWindow('pomodoro')">
+      <div class="icon-img">🍅</div>
+      <span class="icon-label">Pomodoro</span>
+    </div>
+  </aside>
+
+  <!-- ====== WELCOME WINDOW ====== -->
+  <section class="window" id="window-welcome" data-window="welcome">
+    <div class="window-header">
+      <span class="window-title">👤 About Me</span>
+      <div class="window-controls">
+        <button class="window-btn window-minimize" onclick="minimizeWindow('welcome')" aria-label="Minimize welcome window">−</button>
+        <button class="window-btn window-maximize" onclick="maximizeWindow('welcome')" aria-label="Maximize welcome window">□</button>
+        <button class="window-btn window-close" onclick="closeWindow('welcome')" aria-label="Close welcome window">✕</button>
+      </div>
+    </div>
+    <div class="window-content">
+      <div class="welcome-profile">
+        <div class="profile-img-placeholder">
+          <span>👤</span>
+        </div>
+        <h1 class="welcome-name">Aarav</h1>
+        <p class="welcome-tagline">Builder · Creator · Developer</p>
+      </div>
+      <div class="welcome-about">
+        <h2>About Me</h2>
+        <p>
+          Hey! I'm Aarav — a passionate developer who loves building creative
+          projects, exploring new technologies, and crafting delightful digital
+          experiences. Welcome to my little corner of the web!
+        </p>
+        <p>
+          When I'm not coding, you'll find me tinkering with electronics,
+          designing UI mockups, or contributing to open-source projects.
+        </p>
+      </div>
+      <div class="welcome-links">
+        <h2>Find Me Online</h2>
+        <div class="links-grid">
+          <a href="https://github.com/Theuser1211" class="link-card" target="_blank" rel="noopener">
+            <span class="link-icon">🐙</span>
+            <span>GitHub</span>
+          </a>
+          <a href="https://www.linkedin.com/in/aarav-gupta-54b818400/" class="link-card" target="_blank" rel="noopener">
+            <span class="link-icon">💼</span>
+            <span>LinkedIn</span>
+          </a>
+          <a href="https://x.com/aaravg28" class="link-card" target="_blank" rel="noopener">
+            <span class="link-icon">🐦</span>
+            <span>Twitter</span>
+          </a>
+          <a href="mailto:to.aarav.g@gmail.com" class="link-card" target="_blank" rel="noopener">
+            <span class="link-icon">✉️</span>
+            <span>Email</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== PROJECT EXPLORER WINDOW ====== -->
+  <section class="window" id="window-projects" data-window="projects">
+    <div class="window-header">
+      <span class="window-title">📁 Project Explorer</span>
+      <div class="window-controls">
+        <button class="window-btn window-minimize" onclick="minimizeWindow('projects')" aria-label="Minimize projects window">−</button>
+        <button class="window-btn window-maximize" onclick="maximizeWindow('projects')" aria-label="Maximize projects window">□</button>
+        <button class="window-btn window-close" onclick="closeWindow('projects')" aria-label="Close projects window">✕</button>
+      </div>
+    </div>
+    <div class="window-content">
+      <div class="projects-layout">
+        <div class="projects-list" id="projects-list">
+          <div class="project-entry" data-project="0" onclick="selectProject(0)">
+            <span class="project-entry-icon">📱</span>
+            <span class="project-entry-name">Hack Club WebOS</span>
+          </div>
+          <div class="project-entry" data-project="1" onclick="selectProject(1)">
+            <span class="project-entry-icon">🤖</span>
+            <span class="project-entry-name">AI Chatbot</span>
+          </div>
+          <div class="project-entry" data-project="2" onclick="selectProject(2)">
+            <span class="project-entry-icon">🎮</span>
+            <span class="project-entry-name">Game Engine</span>
+          </div>
+          <div class="project-entry" data-project="3" onclick="selectProject(3)">
+            <span class="project-entry-icon">🌐</span>
+            <span class="project-entry-name">Portfolio Site</span>
+          </div>
+          <div class="project-entry" data-project="4" onclick="selectProject(4)">
+            <span class="project-entry-icon">⚡</span>
+            <span class="project-entry-name">CLI Tool</span>
+          </div>
+          <div class="project-entry" data-project="5" onclick="selectProject(5)">
+            <span class="project-entry-icon">📊</span>
+            <span class="project-entry-name">Data Dashboard</span>
+          </div>
+        </div>
+        <div class="project-detail" id="project-detail">
+          <div class="project-detail-placeholder">
+            <span class="placeholder-icon">📂</span>
+            <p>Select a project to view details</p>
+          </div>
+          <div class="project-detail-content" id="project-detail-content" style="display:none;">
+            <h3 id="project-detail-title"></h3>
+            <p id="project-detail-desc"></p>
+            <div class="project-detail-meta">
+              <span id="project-detail-tech"></span>
+              <span id="project-detail-year"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== POMODORO TIMER WINDOW ====== -->
+  <section class="window" id="window-pomodoro" data-window="pomodoro">
+    <div class="window-header">
+      <span class="window-title">🍅 Pomodoro Timer</span>
+      <div class="window-controls">
+        <button class="window-btn window-minimize" onclick="minimizeWindow('pomodoro')" aria-label="Minimize pomodoro window">−</button>
+        <button class="window-btn window-maximize" onclick="maximizeWindow('pomodoro')" aria-label="Maximize pomodoro window">□</button>
+        <button class="window-btn window-close" onclick="closeWindow('pomodoro')" aria-label="Close pomodoro window">✕</button>
+      </div>
+    </div>
+    <div class="window-content pomodoro-content">
+      <div class="pomodoro-display">
+        <svg class="pomodoro-ring" viewBox="0 0 200 200">
+          <circle class="pomodoro-track" cx="100" cy="100" r="88" />
+          <circle class="pomodoro-progress" id="pomodoro-progress" cx="100" cy="100" r="88"
+                  stroke-dasharray="553" stroke-dashoffset="0" />
+        </svg>
+        <div class="pomodoro-time">
+          <span id="pomodoro-time-display">25:00</span>
+        </div>
+      </div>
+      <div class="pomodoro-status" id="pomodoro-status">Focus</div>
+      <div class="pomodoro-controls">
+        <button class="pomodoro-btn pomodoro-btn-start" id="pomodoro-start" onclick="pomodoroStart()">▶ Start</button>
+        <button class="pomodoro-btn pomodoro-btn-pause" id="pomodoro-pause" onclick="pomodoroPause()">⏸ Pause</button>
+        <button class="pomodoro-btn pomodoro-btn-reset" id="pomodoro-reset" onclick="pomodoroReset()">⟳ Reset</button>
+      </div>
+      <div class="pomodoro-mode-toggle">
+        <button class="mode-btn active" data-mode="focus" onclick="pomodoroSetMode('focus')">Focus 25m</button>
+        <button class="mode-btn" data-mode="shortbreak" onclick="pomodoroSetMode('shortbreak')">Break 5m</button>
+        <button class="mode-btn" data-mode="longbreak" onclick="pomodoroSetMode('longbreak')">Long 15m</button>
+      </div>
+      <div class="pomodoro-sessions">
+        <span>Sessions completed: <strong id="pomodoro-session-count">0</strong></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== DOCK / TASKBAR ====== -->
+  <footer id="dock">
+    <div class="dock-item" data-window="welcome" onclick="handleDockClick('welcome')" title="About Me">
+      <div class="dock-icon">👤</div>
+      <span class="dock-label">About Me</span>
+      <div class="dock-indicator"></div>
+    </div>
+    <div class="dock-separator"></div>
+    <div class="dock-item" data-window="projects" onclick="handleDockClick('projects')" title="Project Explorer">
+      <div class="dock-icon">📁</div>
+      <span class="dock-label">Projects</span>
+      <div class="dock-indicator"></div>
+    </div>
+    <div class="dock-separator"></div>
+    <div class="dock-item" data-window="pomodoro" onclick="handleDockClick('pomodoro')" title="Pomodoro Timer">
+      <div class="dock-icon">🍅</div>
+      <span class="dock-label">Pomodoro</span>
+      <div class="dock-indicator"></div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
